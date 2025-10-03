@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dedicatoria 🌸</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url("fondo.jpg") no-repeat center center/cover;
+    }
+
+    .contenido {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 20px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 400px;
+    }
+
+    .contenido h1 {
+      color: #d63384;
+      margin-bottom: 10px;
+    }
+
+    .contenido p {
+      color: #333;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .contenido button {
+      padding: 10px 20px;
+      border: none;
+      background: #ff4d6d;
+      color: #fff;
+      font-size: 16px;
+      border-radius: 25px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    #foto {
+      display: none;
+      margin-top: 20px;
+      width: 400px; 
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .flor {
+      position: absolute;
+      top: -50px;
+      width: 40px;
+      height: 40px;
+      background: url("flor.png") no-repeat center center/contain;
+      animation-name: caer;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes caer {
+      0% {
+        transform: translateY(-50px) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg) scale(0.5);
+        opacity: 0.8;
+      }
+    }
+ 
+    /* Iconos clickeables */
+    .iconos {
+      position: absolute;
+      bottom: 10px;
+      display: flex;
+      gap: 10px;
+      z-index: 3;
+    }
+
+    .iconos img {
+      width: 50px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .iconos img:hover {
+      transform: scale(1.2);
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="contenido">
+    <h1>Para Ti 🌸</h1>
+    <p>
+      Eres una persona increíble y muy especial para mí.<br>
+      Quiero que sepas lo mucho que me importas. 🌹
+    </p>
+    <button onclick="mostrarFoto()">💌 Toca aquí</button>
+    <button onclick="ocultarFoto()">⬅ Regresar</button>
+    <img id="foto" src="super.png" alt="Super ruti">
+  </div>
+
+ 
+  <script>
+    // Crear flores cayendo
+    function crearFlor() {
+      const flor = document.createElement("div");
+      flor.classList.add("flor");
+      flor.style.left = Math.random() * (window.innerWidth - 40) + "px";
+      flor.style.animationDuration = (5 + Math.random() * 5) + "s";
+      document.body.appendChild(flor);
+      setTimeout(() => flor.remove(), 12000);
+    }
+    setInterval(crearFlor, 500);
+
+    // Mostrar foto con fade-in
+    function mostrarFoto() {
+      const foto = document.getElementById("foto");
+      foto.style.display = "block";
+      setTimeout(() => foto.style.opacity = "1", 50);
+    }
+
+    // Ocultar foto con fade-out
+    function ocultarFoto() {
+      const foto = document.getElementById("foto");
+      foto.style.opacity = "0";
+      setTimeout(() => foto.style.display = "none", 1000);
+    }
+
+    // Hacer clic en la imagen de .iconos
+    const iconos = document.querySelectorAll("img");
+    iconos.forEach(icono => {
+      icono.addEventListener("click", () => {
+        alert(icono.alt); // ✅ muestra lo que está en alt
+      });
+    });
+
+  </script>
+
+</body>
+</html>
